@@ -6,7 +6,7 @@ export-env {
   $env.PROMPT_INDICATOR_VI_INSERT = "> "
   $env.PROMPT_INDICATOR_VI_NORMAL = $indicator;
   $env.PROMPT_COMMAND = {||
-    let host = (hostnamectl hostname);
+    let host = (sys host).hostname;
     let user = ($env.USER? | default (whoami | str trim));
     let home = $nu.home-dir;
     let dir = if ($env.PWD | str starts-with $home) {

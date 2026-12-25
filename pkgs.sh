@@ -1,14 +1,19 @@
-#!usr/bin/env bash
+#!/usr/bin/env bash
 
 pkgs=(
-  "nvim"
+  "nushell"
   "git"
+
+  "nvim"
   "tree-sitter-cli"
-  "gcc"
   "taplo-cli"
   "prettier"
   "fastfetch"
-  "nushell"
+
+  "gcc"
+  "rustup"
+  "nodejs"
+  "npm"
 )
 
 sudo pacman -S --needed --noconfirm "${pkgs[@]}"
