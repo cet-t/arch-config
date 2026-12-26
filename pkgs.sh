@@ -9,8 +9,11 @@ pkgs=(
   "taplo-cli"
   "prettier"
   "fastfetch"
+  "ripgrep"
+  "fzf"
 
   "gcc"
+  "clang"
   "rustup"
   "nodejs"
   "npm"

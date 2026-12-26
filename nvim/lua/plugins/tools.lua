@@ -50,6 +50,7 @@ return {
 		version = "*",
 		keys = {
 			{ "<C-j>", desc = "Toggle Nushell" },
+			{ "<C-k>", desc = "Toggle Bash" },
 		},
 		config = function()
 			require("toggleterm").setup({
@@ -72,6 +73,17 @@ return {
 			vim.keymap.set({ "n", "t" }, "<C-j>", function()
 				nu_term:toggle(math.floor(vim.o.lines * 0.35))
 			end, { desc = "Toggle float Nushell" })
+
+			-- Bash
+			local nu_term = Terminal:new({
+				cmd = "bash",
+				direction = "horizontal",
+				hidden = true,
+				size = math.floor(vim.o.lines * 0.35),
+			})
+			vim.keymap.set({ "n", "t" }, "<C-k>", function()
+				nu_term:toggle(math.floor(vim.o.lines * 0.35))
+			end, { desc = "Toggle float Bash" })
 		end,
 	},
 

@@ -43,7 +43,22 @@ return {
 				"jsdoc",
 				"html",
 				"css",
+				"blood",
 			}
+
+			local function register_blood_parser()
+				require("nvim-treesitter.parsers").blood = {
+					install_info = {
+						url = "https://github.com/anomalyco/tree-sitter-blood",
+					},
+				}
+			end
+
+			register_blood_parser()
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "TSUpdate",
+				callback = register_blood_parser,
+			})
 
             require("nvim-treesitter.install").compilers = {
                 "clang"
@@ -74,6 +89,13 @@ return {
 					if pcall(vim.treesitter.start, ev.buf) then
 						vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 					end
+				end,
+			})
+
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = "blood",
+				callback = function(ev)
+					pcall(vim.treesitter.start, ev.buf)
 				end,
 			})
 
